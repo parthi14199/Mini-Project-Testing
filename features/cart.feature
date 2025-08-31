@@ -4,7 +4,6 @@ Feature: Cart management on Sauce Demo
     Given I am logged in with username "standard_user" and password "secret_sauce"
     When I navigate to the products page
 
-
   Scenario: View cart products in Home Page
     Given I am logged in with username "standard_user" and password "secret_sauce"
     When I navigate to the products page

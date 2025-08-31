@@ -36,12 +36,12 @@ def step_impl(context):
 
     add_buttons = context.driver.find_elements(By.CLASS_NAME, "btn_inventory")
     lenB=len(add_buttons)
-    print("Total Products:",lenB)
+    print("-Total Products:",lenB)
     
 
 @then('Add products to the cart and view cart products')
 def step_impl(context):
-    print("Adding First Three Products:")
+    print("-Adding First Three Products:")
     add_buttons = context.driver.find_elements(By.CLASS_NAME, "btn_inventory")
     for i in range(0,3):
         add_buttons[i].click()
@@ -49,9 +49,9 @@ def step_impl(context):
     
     context.driver.find_element(By.XPATH, "//a[@class='shopping_cart_link']").click()
     cart_items = context.driver.find_elements(By.CLASS_NAME, "cart_item")
-    assert len(cart_items) > 0, "Cart is empty"
+    assert len(cart_items) > 0, "-Cart is empty"
     time.sleep(5)
-    print("Products in cart:")
+    print("-Products in cart:")
     pCount=0
     for item in cart_items:
         product_name = item.find_element(By.CLASS_NAME, "inventory_item_name").text
@@ -60,7 +60,7 @@ def step_impl(context):
     if pCount>0:
         assert True
     else:
-        assert False, "No products found in cart"
+        assert False, "-No products found in cart"
 
 @then('Remove the first product from the cart')
 def step_impl(context):
@@ -75,7 +75,7 @@ def step_impl(context):
 def step_impl(context):
     updated_cart_items = context.driver.find_elements(By.CLASS_NAME, "cart_item")
     assert len(updated_cart_items) ==2, "Product was not removed from the cart"
-    print("Products remaining in cart:")
+    print("-Products remaining in cart:")
     inventory=context.driver.find_elements(By.CLASS_NAME, "inventory_item_name")
     for item in inventory:
         product_name = item.text
